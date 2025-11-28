@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Ultra Paint View – Rainbow Edition</title>
+<style>
+    /* 🌈 Moving Rainbow Background */
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(45deg,
+            red, orange, yellow, green, blue, indigo, violet,
+            red, orange, yellow, green, blue, indigo, violet);
+        background-size: 400% 400%;
+        animation: rainbowMove 10s infinite linear;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    @keyframes rainbowMove {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    /* Common box style */
+    .box {
+        width: 75%;
+        max-width: 900px;
+        padding: 25px;
+        border-radius: 20px;
+        background: #ffffffaa;
+        backdrop-filter: blur(8px);
+        text-align: center;
+        box-shadow: 0 0 25px #0005;
+        animation: fadeIn 0.8s ease-in;
+    }
+
+    @keyframes fadeIn {
+        from {opacity:0; transform:scale(0.9);}
+        to {opacity:1; transform:scale(1);}
+    }
+
+    /* Buttons */
+    button {
+        padding: 12px 25px;
+        border: none;
+        border-radius: 12px;
+        background: #ff7eb3;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        font-weight: 600;
+        margin: 10px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ff4f94;
+        transform: translateY(-3px);
+    }
+
+    /* Gallery Styles */
+    .slide-bg {
+        padding: 15px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+        transition: 0.6s ease;
+    }
+
+    figure img {
+        width: 100%;
+        max-height: 420px;
+        border-radius: 16px;
+        transition: transform 0.4s ease, box-shadow 0.4s;
+    }
+
+    figure img:hover {
+        transform: scale(1.08);
+        box-shadow: 0 15px 35px #0005;
+    }
+
+    input[type="text"] {
+        width: 60%;
+        padding: 8px;
+        border-radius: 8px;
+        border: 1px solid #ccc;
+        margin-right: 8px;
+    }
+</style>
+</head>
+<body>
+
+<!-- Entry Page -->
+<div id="entryPage" class="box">
+    <h1 style="font-size:32px; color:#222;">Welcome to Ultra Paint View</h1>
+    <p style="font-size:18px;">Click below to enter the gallery and explore the paintings.</p>
+    <button onclick="enterGallery()">Enter Gallery</button>
+</div>
+
+<!-- Gallery Page -->
+<div id="galleryPage" class="box" style="display:none;">
+    <div id="slideContainer" class="slide-bg">
+        <figure>
+            <img id="painting" src="https://picsum.photos/id/10/800/420">
+        </figure>
+    </div>
+
+    <div class="controls">
+        <button onclick="prevPaint()">⟵ Previous</button>
+        <button onclick="nextPaint()">Next ⟶</button>
+    </div>
+
+    <div class="edit-section" style="margin-top:20px;">
+        <input type="text" id="newURL" placeholder="Enter new image URL">
+        <button onclick="editImage()">Update Image</button>
+    </div>
+</div>
+
+<script>
+    // 20 Images
+    const gallery = [
+        "https://picsum.photos/id/10/800/420",
+        "https://picsum.photos/id/20/800/420",
+        "https://picsum.photos/id/30/800/420",
+        "https://picsum.photos/id/40/800/420",
+        "https://picsum.photos/id/50/800/420",
+        "https://picsum.photos/id/60/800/420",
+        "https://picsum.photos/id/70/800/420",
+        "https://picsum.photos/id/80/800/420",
+        "https://picsum.photos/id/90/800/420",
+        "https://picsum.photos/id/100/800/420",
+        "https://picsum.photos/id/110/800/420",
+        "https://picsum.photos/id/120/800/420",
+        "https://picsum.photos/id/130/800/420",
+        "https://picsum.photos/id/140/800/420",
+        "https://picsum.photos/id/150/800/420",
+        "https://picsum.photos/id/160/800/420",
+        "https://picsum.photos/id/170/800/420",
+        "https://picsum.photos/id/180/800/420",
+        "https://picsum.photos/id/190/800/420",
+        "https://picsum.photos/id/200/800/420"
+    ];
+
+    let index = 0;
+
+    function enterGallery() {
+        document.getElementById("entryPage").style.display = "none";
+        document.getElementById("galleryPage").style.display = "block";
+    }
+
+    function updateView() {
+        document.getElementById("painting").src = gallery[index];
+    }
+
+    function nextPaint() {
+        index = (index + 1) % gallery.length;
+        updateView();
+    }
+
+    function prevPaint() {
+        index = (index - 1 + gallery.length) % gallery.length;
+        updateView();
+    }
+
+    function editImage() {
+        const newURL = document.getElementById("newURL").value.trim();
+        if(newURL) {
+            gallery[index] = newURL;
+            updateView();
+            document.getElementById("newURL").value = "";
+        }
+    }
+</script>
+
+</body>
+</html>
